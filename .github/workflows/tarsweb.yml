@@ -1,0 +1,21 @@
+on:
+  push:
+    branches:
+      - master
+
+name: Build Docker
+jobs:
+  run:
+    name: Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v2
+      - name: Login Docker Hub
+        run: docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
+      - name: Build Docker image
+        run: |
+          docker build . -f docker/Dockerfile -t himanshu-jain/tarsweb:latest
+      - name: Push Docker image
+        run: |
+          docker push himanshu-jain/tarsweb:latest
